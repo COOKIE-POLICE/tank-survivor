@@ -1,0 +1,406 @@
+[gd_scene format=3 uid="uid://brjjat6j8gvna"]
+
+[ext_resource type="Theme" uid="uid://xjn6s723t6oi" path="res://addons/proton_control_animation/examples/theme/pca_theme.tres" id="1_6mq3g"]
+[ext_resource type="Script" uid="uid://dhoqx8lfhmiro" path="res://addons/proton_control_animation/examples/scripts/showcase.gd" id="2_xvnk3"]
+[ext_resource type="Script" uid="uid://b4hvmk8t0qkgu" path="res://addons/proton_control_animation/src/proton_control_animation.gd" id="3_mdnh0"]
+[ext_resource type="Script" uid="uid://bi4omyv2xson" path="res://addons/proton_control_animation/src/animations/scale.gd" id="4_s0040"]
+[ext_resource type="Script" uid="uid://bsufjcw4lsn2a" path="res://addons/proton_control_animation/src/animations/slide.gd" id="5_c05e6"]
+[ext_resource type="Script" uid="uid://p8liavl4kvv8" path="res://addons/proton_control_animation/src/proton_control_copy_animation.gd" id="6_01ri3"]
+[ext_resource type="Texture2D" uid="uid://dc42tvb8iytlu" path="res://addons/proton_control_animation/examples/theme/assets/panel-000.png" id="7_amg16"]
+
+[sub_resource type="Resource" id="Resource_dkxil"]
+script = ExtResource("4_s0040")
+from = 2
+to = 2
+to_absolute_scale = Vector2(1, 1)
+easing = 1
+transition = 10
+metadata/_custom_type_script = ExtResource("4_s0040")
+
+[sub_resource type="Resource" id="Resource_qbm01"]
+script = ExtResource("4_s0040")
+from = 2
+from_absolute_scale = Vector2(1, 1)
+to = 2
+easing = 1
+transition = 2
+metadata/_custom_type_script = ExtResource("4_s0040")
+
+[sub_resource type="Resource" id="Resource_unyg3"]
+script = ExtResource("5_c05e6")
+to = 3
+to_local_offset = Vector2(20, 0)
+easing = 1
+default_duration = 0.18
+metadata/_custom_type_script = "uid://bsufjcw4lsn2a"
+
+[sub_resource type="Resource" id="Resource_iue33"]
+script = ExtResource("5_c05e6")
+to = 1
+easing = 1
+default_duration = 0.22
+metadata/_custom_type_script = "uid://bsufjcw4lsn2a"
+
+[sub_resource type="Resource" id="Resource_1rhje"]
+script = ExtResource("5_c05e6")
+to = 3
+to_local_offset = Vector2(0, -45)
+easing = 1
+transition = 10
+metadata/_custom_type_script = "uid://bsufjcw4lsn2a"
+
+[sub_resource type="Resource" id="Resource_tploy"]
+script = ExtResource("5_c05e6")
+to = 1
+easing = 1
+transition = 9
+metadata/_custom_type_script = "uid://bsufjcw4lsn2a"
+
+[sub_resource type="Resource" id="Resource_jnopg"]
+script = ExtResource("5_c05e6")
+from = 3
+from_local_offset = Vector2(300, 0)
+to = 1
+easing = 1
+transition = 10
+default_duration = 0.3
+metadata/_custom_type_script = ExtResource("5_c05e6")
+
+[sub_resource type="Resource" id="Resource_a6eo0"]
+script = ExtResource("5_c05e6")
+to = 3
+to_local_offset = Vector2(400, 0)
+easing = 1
+transition = 2
+default_duration = 0.3
+metadata/_custom_type_script = ExtResource("5_c05e6")
+
+[sub_resource type="Resource" id="Resource_j3cwm"]
+script = ExtResource("5_c05e6")
+to = 3
+to_local_offset = Vector2(-30, 0)
+easing = 1
+transition = 2
+default_duration = 0.18
+metadata/_custom_type_script = "uid://bsufjcw4lsn2a"
+
+[sub_resource type="Resource" id="Resource_rseu8"]
+script = ExtResource("5_c05e6")
+to = 1
+easing = 1
+transition = 2
+default_duration = 0.18
+metadata/_custom_type_script = "uid://bsufjcw4lsn2a"
+
+[node name="Showcase" type="MarginContainer" unique_id=189827785]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_6mq3g")
+script = ExtResource("2_xvnk3")
+
+[node name="Background" type="Node" parent="." unique_id=957883390]
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1447566598]
+z_index = -100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.36, 0.378, 0.4, 1)
+
+[node name="Control" type="Control" parent="." unique_id=1325389682]
+layout_mode = 2
+
+[node name="InfoPanem" type="PanelContainer" parent="Control" unique_id=1952281704]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -104.0
+offset_right = 180.0
+offset_bottom = 81.0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/InfoPanem" unique_id=2002724638]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Control/InfoPanem/VBoxContainer" unique_id=16496824]
+layout_mode = 2
+text = "Panels visibility"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="Control/InfoPanem/VBoxContainer" unique_id=218516165]
+layout_mode = 2
+
+[node name="ToggleCenter" type="Button" parent="Control/InfoPanem/VBoxContainer" unique_id=1735496393]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Center panel"
+
+[node name="ToggleSide" type="Button" parent="Control/InfoPanem/VBoxContainer" unique_id=1783854291]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Side panel"
+
+[node name="CenterPanel" type="PanelContainer" parent="Control" unique_id=359026184]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.5
+offset_top = -191.0
+offset_right = 145.5
+offset_bottom = 191.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(145.5, 191)
+
+[node name="ScaleUpAnimation" type="Node" parent="Control/CenterPanel" unique_id=1749386003 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_dkxil")
+duration = 0.3
+start_trigger_source = NodePath("..")
+start_on_show = true
+stop_trigger_source = NodePath("..")
+
+[node name="ScaleDownAnimation" type="Node" parent="Control/CenterPanel" unique_id=508915960 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_qbm01")
+duration = 0.3
+start_trigger_source = NodePath("..")
+start_on_hide = true
+stop_trigger_source = NodePath("..")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterPanel" unique_id=640510296]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/CenterPanel/VBoxContainer" unique_id=802582319]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterPanel/VBoxContainer/HBoxContainer" unique_id=538249226]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SlideButton" type="Button" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1093702347]
+layout_mode = 2
+text = "Hover me!"
+
+[node name="SlideButton2" type="Button" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=482799795]
+layout_mode = 2
+text = "Hover me!"
+
+[node name="SlideButton3" type="Button" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=740948898]
+layout_mode = 2
+text = "Hover me!"
+
+[node name="SlideButton4" type="Button" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1373987155]
+layout_mode = 2
+text = "Hover me!"
+
+[node name="ButtonsHoverStartAnimation" type="Node" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1161053232]
+script = ExtResource("3_mdnh0")
+animation = SubResource("Resource_unyg3")
+start_on_hover_start = true
+
+[node name="ProtonControlCopyAnimation" type="Node" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer/ButtonsHoverStartAnimation" unique_id=1763643874 node_paths=PackedStringArray("extra_targets")]
+script = ExtResource("6_01ri3")
+extra_targets = [NodePath("../../SlideButton"), NodePath("../../SlideButton2"), NodePath("../../SlideButton3"), NodePath("../../SlideButton4")]
+metadata/_custom_type_script = "uid://p8liavl4kvv8"
+
+[node name="ButtonsHoverEndAnimation" type="Node" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=233592953]
+script = ExtResource("3_mdnh0")
+animation = SubResource("Resource_iue33")
+start_on_hover_stop = true
+
+[node name="ProtonControlCopyAnimation2" type="Node" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer/ButtonsHoverEndAnimation" unique_id=401435779 node_paths=PackedStringArray("extra_targets")]
+script = ExtResource("6_01ri3")
+extra_targets = [NodePath("../../SlideButton"), NodePath("../../SlideButton2"), NodePath("../../SlideButton3"), NodePath("../../SlideButton4")]
+metadata/_custom_type_script = "uid://p8liavl4kvv8"
+
+[node name="VSeparator" type="VSeparator" parent="Control/CenterPanel/VBoxContainer/HBoxContainer" unique_id=1436152325]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/CenterPanel/VBoxContainer/HBoxContainer" unique_id=454079779]
+layout_mode = 2
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1012136814]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+texture = ExtResource("7_amg16")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="SlideUpAnimation" type="Node" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer2/TextureRect" unique_id=466062274 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_1rhje")
+duration = 0.2
+start_trigger_source = NodePath("../../SlideUpButton")
+start_on_pressed = true
+stop_trigger_source = NodePath("..")
+metadata/_custom_type_script = "uid://b4hvmk8t0qkgu"
+
+[node name="ResetSlideAnimation" type="Node" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer2/TextureRect" unique_id=353518855 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+unique_name_in_owner = true
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_tploy")
+duration = 0.75
+start_trigger_source = NodePath("..")
+stop_trigger_source = NodePath("..")
+metadata/_custom_type_script = "uid://b4hvmk8t0qkgu"
+
+[node name="SlideUpButton" type="Button" parent="Control/CenterPanel/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=974902487]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Press me!"
+
+[node name="HSeparator2" type="HSeparator" parent="Control/CenterPanel/VBoxContainer" unique_id=1969120927]
+layout_mode = 2
+
+[node name="CloseButtonCenter" type="Button" parent="Control/CenterPanel/VBoxContainer" unique_id=1354835629]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[node name="SidePanel" type="PanelContainer" parent="Control" unique_id=1118880088]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -174.0
+offset_bottom = 174.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="SlideInAnimation" type="Node" parent="Control/SidePanel" unique_id=1314829857 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_jnopg")
+start_trigger_source = NodePath("..")
+start_on_show = true
+stop_trigger_source = NodePath("..")
+
+[node name="SlideOutAnimation" type="Node" parent="Control/SidePanel" unique_id=1752211078 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_a6eo0")
+start_trigger_source = NodePath("..")
+start_on_hide = true
+stop_trigger_source = NodePath("..")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/SidePanel" unique_id=1397125288]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Control/SidePanel/VBoxContainer" unique_id=271863522]
+layout_mode = 2
+text = "Chain animations"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="Control/SidePanel/VBoxContainer" unique_id=520359831]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/SidePanel/VBoxContainer" unique_id=1380493695]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+texture = ExtResource("7_amg16")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlideLeft" type="Node" parent="Control/SidePanel/VBoxContainer/TextureRect" unique_id=1405615169 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_j3cwm")
+delay = 0.12
+start_trigger_source = NodePath("../../../SlideInAnimation")
+start_on_animation_end = true
+stop_trigger_source = NodePath("..")
+
+[node name="SlideRight" type="Node" parent="Control/SidePanel/VBoxContainer/TextureRect" unique_id=1980306504 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_rseu8")
+delay = 0.12
+start_trigger_source = NodePath("../../TextureRect3/SlideLeft")
+start_on_animation_end = true
+stop_trigger_source = NodePath("..")
+
+[node name="TextureRect2" type="TextureRect" parent="Control/SidePanel/VBoxContainer" unique_id=911506303]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+texture = ExtResource("7_amg16")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlideLeft" type="Node" parent="Control/SidePanel/VBoxContainer/TextureRect2" unique_id=254434850 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_j3cwm")
+delay = 0.12
+start_trigger_source = NodePath("../../TextureRect/SlideLeft")
+start_on_animation_end = true
+stop_trigger_source = NodePath("..")
+
+[node name="SlideRight" type="Node" parent="Control/SidePanel/VBoxContainer/TextureRect2" unique_id=824194554 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_rseu8")
+delay = 0.12
+start_trigger_source = NodePath("../../TextureRect/SlideRight")
+start_on_animation_end = true
+stop_trigger_source = NodePath("..")
+
+[node name="TextureRect3" type="TextureRect" parent="Control/SidePanel/VBoxContainer" unique_id=518768434]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+texture = ExtResource("7_amg16")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlideLeft" type="Node" parent="Control/SidePanel/VBoxContainer/TextureRect3" unique_id=191063610 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_j3cwm")
+delay = 0.12
+start_trigger_source = NodePath("../../TextureRect2/SlideLeft")
+start_on_animation_end = true
+stop_trigger_source = NodePath("..")
+
+[node name="SlideRight" type="Node" parent="Control/SidePanel/VBoxContainer/TextureRect3" unique_id=1344091307 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("3_mdnh0")
+target = NodePath("..")
+animation = SubResource("Resource_rseu8")
+delay = 0.12
+start_trigger_source = NodePath("../../TextureRect2/SlideRight")
+start_on_animation_end = true
+stop_trigger_source = NodePath("..")
+
+[node name="HSeparator2" type="HSeparator" parent="Control/SidePanel/VBoxContainer" unique_id=2108212022]
+layout_mode = 2
+
+[node name="CloseButtonSide" type="Button" parent="Control/SidePanel/VBoxContainer" unique_id=1808387055]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"

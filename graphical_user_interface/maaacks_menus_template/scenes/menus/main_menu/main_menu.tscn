@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dbwkj6i6gkrbq"]
+
+[ext_resource type="PackedScene" uid="uid://c6k5nnpbypshi" path="res://addons/maaacks_menus_template/base/nodes/menus/main_menu/main_menu.tscn" id="1_wb8si"]
+[ext_resource type="Script" uid="uid://ds1hwl6tadeyg" path="res://graphical_user_interface/maaacks_menus_template/scenes/menus/main_menu/main_menu.gd" id="2_co0yo"]
+[ext_resource type="PackedScene" uid="uid://da0ntn44im7iu" path="res://graphical_user_interface/maaacks_menus_template/scenes/windows/main_menu_options_window.tscn" id="3_i8ilu"]
+[ext_resource type="PackedScene" uid="uid://c1be37edcau2p" path="res://graphical_user_interface/maaacks_menus_template/scenes/windows/main_menu_credits_window.tscn" id="4_0ryy8"]
+
+[node name="MainMenu" unique_id=869232425 instance=ExtResource("1_wb8si")]
+script = ExtResource("2_co0yo")
+game_scene_path = "uid://bfat3jmrp5odk"
+options_packed_scene = ExtResource("3_i8ilu")
+credits_packed_scene = ExtResource("4_0ryy8")
+
+[node name="TitleLabel" parent="MenuContainer/TitleMargin/TitleContainer" parent_id_path=PackedInt32Array(556427956) index="0" unique_id=359406872]
+text = "Tank Survivor"
+
+[node name="SubTitleLabel" parent="MenuContainer/SubTitleMargin/SubTitleContainer" parent_id_path=PackedInt32Array(930520368) index="0" unique_id=1037003361]
+text = "survive the swarm"

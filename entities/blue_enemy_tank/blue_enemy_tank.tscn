@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://cucrpq4000scv"]
+
+[ext_resource type="Script" uid="uid://cv84tte4penbj" path="res://entities/red_enemy_tank/red_enemy_tank.gd" id="1_nh3me"]
+[ext_resource type="Script" uid="uid://dhsfhc3jv5jrr" path="res://components/attack_range_component.gd" id="2_v2pny"]
+[ext_resource type="Script" uid="uid://dtfoilkdcfvgv" path="res://addons/health_hitbox_hurtbox/2d/hurt_box_2d/basic_hurt_box_2d.gd" id="3_6y3wn"]
+[ext_resource type="Script" uid="uid://cobp4qehnuq77" path="res://addons/health_hitbox_hurtbox/resources/modifier.gd" id="4_dsa5s"]
+[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="5_f4kii"]
+[ext_resource type="Texture2D" uid="uid://b5tdopyw00cpa" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/tankBody_blue.png" id="6_fpruh"]
+[ext_resource type="Texture2D" uid="uid://d12iucnefcid2" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/tankBlue_barrel3.png" id="7_1xodk"]
+[ext_resource type="Texture2D" uid="uid://cdahlnvapypsd" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/shotRed.png" id="8_cnx3p"]
+[ext_resource type="Script" uid="uid://bnvkqjwuo5tpk" path="res://components/death_component.gd" id="9_cq77a"]
+[ext_resource type="Script" path="res://addons/godot_state_charts/state_chart.gd" id="10_2wt53"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="11_wfm3n"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="12_gdppd"]
+[ext_resource type="Script" path="res://addons/godot_state_charts/transition.gd" id="13_xo6q5"]
+[ext_resource type="Script" uid="uid://cg6qe7yh337xv" path="res://components/tank_navigation_component_2d.gd" id="14_8lvwg"]
+[ext_resource type="Script" uid="uid://c0c7e737h3duq" path="res://components/interpolated_look_at_component_2d.gd" id="15_l6w7u"]
+[ext_resource type="Script" uid="uid://cmclsf7t4wdsw" path="res://components/instantiation_component.gd" id="17_lkvgj"]
+[ext_resource type="PackedScene" uid="uid://cnny6ual3y0bm" path="res://entities/needle_shell/needle_shell.tscn" id="18_fr80a"]
+[ext_resource type="AudioStream" uid="uid://bcvw15pc47stu" path="res://assets/sound_effects/tank_shot.wav" id="19_b4t2i"]
+[ext_resource type="Script" uid="uid://darbvhaxq8lur" path="res://components/hit_flash_component_2d.gd" id="20_yfpi5"]
+[ext_resource type="Script" uid="uid://f4ycpcoqqlam" path="res://components/damage_number_component_2d.gd" id="21_7keo3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v2pny"]
+radius = 400.0
+
+[sub_resource type="Resource" id="Resource_rwlxf"]
+script = ExtResource("4_dsa5s")
+
+[sub_resource type="Resource" id="Resource_nh3me"]
+script = ExtResource("4_dsa5s")
+
+[sub_resource type="Animation" id="Animation_26q78"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TankBarrelPivot/TankBarrel/MuzzleFlash:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TankBarrelPivot/TankBarrel/MuzzleFlash:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_bectd"]
+resource_name = "muzzle_flash"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TankBarrelPivot/TankBarrel/MuzzleFlash:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TankBarrelPivot/TankBarrel/MuzzleFlash:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.08),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.25), Vector2(0.6, 0.6), Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f4kii"]
+_data = {
+&"RESET": SubResource("Animation_26q78"),
+&"muzzle_flash": SubResource("Animation_bectd")
+}
+
+[node name="BlueEnemyTank" type="CharacterBody2D" unique_id=179642065]
+script = ExtResource("1_nh3me")
+metadata/collision_preset_name = "__custom__"
+
+[node name="AttackRangeComponent2D" type="Area2D" parent="." unique_id=1055760115]
+unique_name_in_owner = true
+script = ExtResource("2_v2pny")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRangeComponent2D" unique_id=582836527]
+shape = SubResource("CircleShape2D_v2pny")
+
+[node name="BasicHurtBox2D" type="Area2D" parent="." unique_id=409912989]
+script = ExtResource("3_6y3wn")
+modifiers = Dictionary[int, ExtResource("4_dsa5s")]({
+1: SubResource("Resource_rwlxf"),
+2: SubResource("Resource_nh3me")
+})
+metadata/_custom_type_script = "uid://dtfoilkdcfvgv"
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="BasicHurtBox2D" unique_id=1068080389]
+rotation = -1.5707964
+polygon = PackedVector2Array(28.300003, -36, -28.4, -36, -38, -33.1, -38, 33.4, -37, 34.1, -37, 35.800003, -34.8, 36, 36.1, 36, 38, 33.1, 38, -33.1)
+
+[node name="Health" type="Node" parent="." unique_id=666115288]
+script = ExtResource("5_f4kii")
+metadata/_custom_type_script = "uid://dr8bvnfebp76"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1756570924]
+
+[node name="TankBody" type="Sprite2D" parent="." unique_id=1798076718]
+rotation = -1.5707964
+texture = ExtResource("6_fpruh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1216830380]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_f4kii")
+
+[node name="TankBarrelPivot" type="Node2D" parent="." unique_id=766083848]
+unique_name_in_owner = true
+
+[node name="TankBarrel" type="Sprite2D" parent="TankBarrelPivot" unique_id=1572782148]
+unique_name_in_owner = true
+position = Vector2(15, 0)
+rotation = 1.5707964
+texture = ExtResource("7_1xodk")
+
+[node name="ShellSpawnPosition" type="Marker2D" parent="TankBarrelPivot/TankBarrel" unique_id=1359844502]
+unique_name_in_owner = true
+position = Vector2(0, -65)
+rotation = -1.5707964
+
+[node name="MuzzleFlash" type="Sprite2D" parent="TankBarrelPivot/TankBarrel" unique_id=2145673432]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -28)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_cnx3p")
+offset = Vector2(0, 35)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1395617231]
+rotation = -1.5707964
+polygon = PackedVector2Array(28.300003, -36, -28.4, -36, -38, -33.1, -38, 33.4, -37, 34.1, -37, 35.800003, -34.8, 36, 36.1, 36, 38, 33.1, 38, -33.1)
+
+[node name="DeathComponent" type="Node" parent="." unique_id=1323419292 node_paths=PackedStringArray("health", "entity")]
+script = ExtResource("9_cq77a")
+health = NodePath("../Health")
+entity = NodePath("..")
+metadata/_custom_type_script = "uid://bnvkqjwuo5tpk"
+
+[node name="NavigationAgent" type="NavigationAgent2D" parent="." unique_id=2143205989]
+
+[node name="StateChart" type="Node" parent="." unique_id=1812649055]
+unique_name_in_owner = true
+script = ExtResource("10_2wt53")
+
+[node name="CompoundState" type="Node" parent="StateChart" unique_id=309965268]
+script = ExtResource("11_wfm3n")
+initial_state = NodePath("ChaseState")
+
+[node name="AttackState" type="Node" parent="StateChart/CompoundState" unique_id=858404369]
+script = ExtResource("12_gdppd")
+
+[node name="ToChaseState" type="Node" parent="StateChart/CompoundState/AttackState" unique_id=2017433065]
+script = ExtResource("13_xo6q5")
+to = NodePath("../../ChaseState")
+event = &"to_chase_state"
+delay_in_seconds = "0.0"
+
+[node name="ChaseState" type="Node" parent="StateChart/CompoundState" unique_id=2097976252]
+script = ExtResource("12_gdppd")
+
+[node name="ToAttackState" type="Node" parent="StateChart/CompoundState/ChaseState" unique_id=1038002995]
+script = ExtResource("13_xo6q5")
+to = NodePath("../../AttackState")
+event = &"to_attack_state"
+delay_in_seconds = "0.0"
+
+[node name="TankNavigationComponent2D" type="Node" parent="." unique_id=943873476 node_paths=PackedStringArray("navigation_agent", "entity")]
+unique_name_in_owner = true
+script = ExtResource("14_8lvwg")
+navigation_agent = NodePath("../NavigationAgent")
+entity = NodePath("..")
+metadata/_custom_type_script = "uid://cg6qe7yh337xv"
+
+[node name="BarrelPivotInterpolatedLookAtComponent2D" type="Node" parent="." unique_id=660830569 node_paths=PackedStringArray("entity")]
+unique_name_in_owner = true
+script = ExtResource("15_l6w7u")
+entity = NodePath("../TankBarrelPivot")
+metadata/_custom_type_script = "uid://c0c7e737h3duq"
+
+[node name="TankBodyInterpolatedLookAtComponent" type="Node" parent="." unique_id=1790653513 node_paths=PackedStringArray("entity")]
+unique_name_in_owner = true
+script = ExtResource("15_l6w7u")
+entity = NodePath("..")
+turn_speed = 2.5
+metadata/_custom_type_script = "uid://c0c7e737h3duq"
+
+[node name="InstantiationComponent" type="Node" parent="." unique_id=1698565865 node_paths=PackedStringArray("spawn_point")]
+unique_name_in_owner = true
+script = ExtResource("17_lkvgj")
+scene_to_instantiate = ExtResource("18_fr80a")
+spawn_point = NodePath("../TankBarrelPivot/TankBarrel/ShellSpawnPosition")
+metadata/_custom_type_script = "uid://cmclsf7t4wdsw"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=351307510]
+unique_name_in_owner = true
+stream = ExtResource("19_b4t2i")
+
+[node name="HitFlashComponent2D" type="Node" parent="." unique_id=125788859 node_paths=PackedStringArray("health", "sprites")]
+unique_name_in_owner = true
+script = ExtResource("20_yfpi5")
+health = NodePath("../Health")
+flash_color = Color(1, 0, 0, 1)
+sprites = [NodePath("../TankBody"), NodePath("../TankBarrelPivot/TankBarrel")]
+metadata/_custom_type_script = "uid://darbvhaxq8lur"
+
+[node name="DamageNumberComponent2D" type="Node2D" parent="." unique_id=411851698 node_paths=PackedStringArray("health")]
+unique_name_in_owner = true
+script = ExtResource("21_7keo3")
+health = NodePath("../Health")
+font_size = 32
+metadata/_custom_type_script = "uid://f4ycpcoqqlam"

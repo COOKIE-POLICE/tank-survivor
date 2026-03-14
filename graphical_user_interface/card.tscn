@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://ps8grcpmdvcw"]
+
+[ext_resource type="Texture2D" uid="uid://l8xjngrfdwkh" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/barrelBlack_side.png" id="1_3s85m"]
+[ext_resource type="Script" uid="uid://b4hvmk8t0qkgu" path="res://addons/proton_control_animation/src/proton_control_animation.gd" id="2_mrir2"]
+[ext_resource type="Script" uid="uid://bsufjcw4lsn2a" path="res://addons/proton_control_animation/src/animations/slide.gd" id="3_ve4i2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3s85m"]
+bg_color = Color(0.42237097, 0.42237106, 0.4223709, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.0719806, 0.3492084, 0.44240797, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_7iufo"]
+Button/styles/hover = SubResource("StyleBoxFlat_3s85m")
+
+[sub_resource type="Resource" id="Resource_y7yf0"]
+script = ExtResource("3_ve4i2")
+to = 3
+to_local_offset = Vector2(0, -20)
+easing = 1
+default_duration = 0.18
+metadata/_custom_type_script = "uid://bsufjcw4lsn2a"
+
+[sub_resource type="Resource" id="Resource_ad7fn"]
+script = ExtResource("3_ve4i2")
+to = 1
+easing = 1
+default_duration = 0.22
+metadata/_custom_type_script = "uid://bsufjcw4lsn2a"
+
+[node name="Card" type="Button" unique_id=706481630]
+custom_minimum_size = Vector2(200, 300)
+theme = SubResource("Theme_7iufo")
+
+[node name="Label" type="Label" parent="." unique_id=1771149557]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Title"
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1810126966]
+custom_minimum_size = Vector2(125, 125)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -75.0
+offset_right = 50.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3s85m")
+
+[node name="Stat" type="Label" parent="." unique_id=676567639]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -23.0
+offset_right = 100.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "+1 Ammo"
+
+[node name="ButtonsHoverStartAnimation" type="Node" parent="." unique_id=1576849185 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("2_mrir2")
+target = NodePath("..")
+animation = SubResource("Resource_y7yf0")
+start_trigger_source = NodePath("..")
+start_on_hover_start = true
+stop_trigger_source = NodePath("..")
+
+[node name="ButtonsHoverEndAnimation" type="Node" parent="." unique_id=965767788 node_paths=PackedStringArray("target", "start_trigger_source", "stop_trigger_source")]
+script = ExtResource("2_mrir2")
+target = NodePath("..")
+animation = SubResource("Resource_ad7fn")
+start_trigger_source = NodePath("..")
+start_on_hover_stop = true
+stop_trigger_source = NodePath("..")

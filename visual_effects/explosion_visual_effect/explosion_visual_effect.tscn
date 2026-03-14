@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://s8d72uxr1ixg"]
+
+[ext_resource type="Texture2D" uid="uid://cunb1348bbskg" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/explosion1.png" id="1_0n7bd"]
+[ext_resource type="Texture2D" uid="uid://mdlcudl6lw7v" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/explosion2.png" id="2_mv1bv"]
+[ext_resource type="Texture2D" uid="uid://cog3rrnv1nh3x" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/explosion3.png" id="3_7eb7v"]
+[ext_resource type="Texture2D" uid="uid://ch1ni73ij0xt1" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/explosion4.png" id="4_hox2d"]
+[ext_resource type="Texture2D" uid="uid://b4i337t554exb" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/explosion5.png" id="5_ue75b"]
+[ext_resource type="AudioStream" uid="uid://bu4rrck0ck3fe" path="res://assets/sound_effects/explosion.wav" id="7_7eb7v"]
+[ext_resource type="Script" uid="uid://cdgxdeyfxufor" path="res://components/animated_sprite_one_shot_component.gd" id="7_mv1bv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3mhuj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0n7bd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mv1bv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7eb7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hox2d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ue75b")
+}],
+"loop": false,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="ExplosionVisualEffect" type="AnimatedSprite2D" unique_id=617374405]
+z_index = 2
+sprite_frames = SubResource("SpriteFrames_3mhuj")
+frame = 4
+frame_progress = 1.0
+
+[node name="AnimatedSpriteOneShotComponent" type="Node" parent="." unique_id=1470355809 node_paths=PackedStringArray("animated_sprite_2d")]
+script = ExtResource("7_mv1bv")
+animated_sprite_2d = NodePath("..")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=520067493]
+stream = ExtResource("7_7eb7v")
+autoplay = true

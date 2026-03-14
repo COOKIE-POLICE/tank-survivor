@@ -1,0 +1,54 @@
+[gd_scene format=4 uid="uid://bfat3jmrp5odk"]
+
+[ext_resource type="PackedScene" uid="uid://cnkw808ivvjtw" path="res://entities/player/player.tscn" id="1_a2xlj"]
+[ext_resource type="TileSet" uid="uid://dcxl3k8nxim0g" path="res://tilesets/tileset.tres" id="2_drt41"]
+[ext_resource type="PackedScene" uid="uid://b3wfp7qkf372u" path="res://entities/red_enemy_tank/red_enemy_tank.tscn" id="3_fq6rw"]
+[ext_resource type="PackedScene" uid="uid://dc3qcvd0nf57l" path="res://entities/green_tree/green_tree.tscn" id="4_tgqgu"]
+[ext_resource type="PackedScene" uid="uid://mckxycorjy0t" path="res://entities/brown_tree/brown_tree.tscn" id="5_x7wyi"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_x7wyi"]
+vertices = PackedVector2Array(439, -206.35156, 398.8203, -195.60156, 167.35156, -204, 156.60156, -244.17969, 627, -373.0078, -410.40625, 378.1797, -399.64844, 338, -59, 314.35156, 356.8203, 303.60156, 397, 314.35156, 230, 417.64844, 189.82031, 428.40625, 397, 153.64844, -119.64844, 0, 398.8203, -56.40625, 439, -45.648438, 437.1797, 164.40625, 508.60156, -85.82031, 519.35156, -126, 627, 628.97656, 477.35156, 234, 466.60156, 193.82031, 466.60156, 274.1797, 479.1797, -56.40625, 508.60156, -166.17969, 299.60156, 538.1797, 310.35156, 498, 437.1797, 303.60156, 299.60156, 457.8203, 369.40625, -166.17969, 369.40625, -85.82031, 479.1797, -195.60156, 356.8203, 164.40625, 327.40625, 193.82031, -130.40625, 40.179688, 270.1797, 428.40625, 127.17969, -134.40625, 358.64844, -126, -130.40625, -40.179688, 87, -123.64844, 156.60156, -163.82031, 316.64844, 234, 10.6015625, 193.82031, -18.820313, 164.40625, 21.351563, 234, -59, 153.64844, -99.17969, 164.40625, -159.82031, 69.60156, -128.60156, 193.82031, -200, 80.35156, 10.6015625, 274.1797, 327.40625, 274.1797, -399.64844, -204, 17.40625, -244.17969, 6.6484375, -204, -410.40625, -163.82031, -410.40625, -244.17969, 46.820313, -273.60156, 17.40625, -163.82031, -159.82031, -69.60156, -200, -80.35156, -142.64844, 498, 160.40625, 457.8203, 149.64844, 498, -153.40625, 538.1797, -153.40625, 457.8203, 160.40625, 538.1797, -182.82031, 567.60156, 270.1797, 567.60156, -223, 417.64844, 46.820313, -134.40625, -240.17969, -69.60156, -269.60156, -40.179688, -439.8203, -134.40625, -280.35156, 0, -480, -123.64844, 127.17969, -273.60156, -139.35156, 234, -240.17969, 69.60156, -439.8203, -273.60156, -18.820313, 303.60156, 189.82031, 567.60156, -223, 578.35156, -182.82031, 428.40625, -269.60156, 40.179688, 87, -284.35156, -629.03125, -374.97656, -480, -284.35156, -520.1797, -273.60156, -549.60156, -244.17969, -560.35156, -204, -632.96094, 627.0078, -549.60156, -163.82031, -520.1797, -134.40625, -560.35156, 338, 230, 578.35156, -128.60156, 274.1797, -410.40625, 297.8203, -99.17969, 303.60156, -439.8203, 268.40625, -480, 257.64844, -520.1797, 268.40625, -549.60156, 297.8203, -263.1797, 567.60156, -292.60156, 538.1797, -303.35156, 498, -292.60156, 457.8203, -263.1797, 428.40625, -439.8203, 407.60156, -480, 418.35156, -520.1797, 407.60156, -549.60156, 378.1797)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15, 16), PackedInt32Array(17, 18, 4, 19, 20, 21), PackedInt32Array(22, 20, 19), PackedInt32Array(23, 17, 21, 16), PackedInt32Array(4, 18, 24), PackedInt32Array(22, 19, 25, 26, 27), PackedInt32Array(9, 27, 26, 28), PackedInt32Array(2, 1, 29), PackedInt32Array(30, 14, 13), PackedInt32Array(15, 23, 16), PackedInt32Array(4, 24, 31), PackedInt32Array(13, 12, 32), PackedInt32Array(13, 32, 33, 34), PackedInt32Array(9, 28, 35), PackedInt32Array(36, 37, 30, 13, 38, 39), PackedInt32Array(2, 29, 37, 40), PackedInt32Array(34, 33, 41, 42, 43), PackedInt32Array(41, 44, 42), PackedInt32Array(34, 43, 45), PackedInt32Array(34, 45, 46, 47), PackedInt32Array(47, 46, 48, 49), PackedInt32Array(50, 44, 41, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(53, 52, 56, 57), PackedInt32Array(55, 54, 58, 59, 60), PackedInt32Array(61, 62, 63, 64), PackedInt32Array(62, 61, 65), PackedInt32Array(64, 63, 66, 67), PackedInt32Array(4, 31, 0), PackedInt32Array(68, 25, 19), PackedInt32Array(9, 35, 10), PackedInt32Array(5, 11, 62, 69), PackedInt32Array(36, 40, 37), PackedInt32Array(70, 39, 38), PackedInt32Array(58, 70, 38, 59), PackedInt32Array(55, 60, 71), PackedInt32Array(55, 71, 72, 73), PackedInt32Array(73, 72, 74, 75), PackedInt32Array(4, 3, 76), PackedInt32Array(49, 48, 77, 78), PackedInt32Array(57, 56, 79), PackedInt32Array(50, 51, 8, 80), PackedInt32Array(67, 66, 81, 82), PackedInt32Array(62, 65, 83), PackedInt32Array(75, 74, 84), PackedInt32Array(4, 76, 85), PackedInt32Array(86, 4, 85), PackedInt32Array(86, 85, 57, 79, 87), PackedInt32Array(86, 87, 88), PackedInt32Array(86, 88, 89), PackedInt32Array(86, 89, 90), PackedInt32Array(91, 86, 90, 92), PackedInt32Array(91, 92, 93), PackedInt32Array(91, 93, 75, 94), PackedInt32Array(95, 68, 19), PackedInt32Array(95, 19, 91), PackedInt32Array(81, 95, 91, 82), PackedInt32Array(75, 84, 78, 77, 96, 6, 97), PackedInt32Array(7, 80, 8), PackedInt32Array(98, 7, 6), PackedInt32Array(96, 98, 6), PackedInt32Array(75, 97, 99), PackedInt32Array(75, 99, 100), PackedInt32Array(75, 100, 101), PackedInt32Array(75, 101, 102), PackedInt32Array(103, 82, 91), PackedInt32Array(104, 103, 91), PackedInt32Array(105, 104, 91), PackedInt32Array(106, 105, 91), PackedInt32Array(5, 107, 106, 91, 108), PackedInt32Array(62, 83, 69), PackedInt32Array(5, 69, 107), PackedInt32Array(109, 108, 91), PackedInt32Array(110, 109, 91), PackedInt32Array(111, 110, 91), PackedInt32Array(94, 111, 91), PackedInt32Array(94, 75, 102)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-639, -385, 637, -383, 637, 639, -643, 637)])
+
+[node name="Plains" type="Node2D" unique_id=1179765088]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2060978606]
+navigation_polygon = SubResource("NavigationPolygon_x7wyi")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="NavigationRegion2D" unique_id=835426822]
+tile_map_data = PackedByteArray("AAAAAAAAAQADAAcAAAD//wAAAQADAAcAAAD+/wAAAQADAAcAAAD+////AQADAAcAAAD/////AQADAAcAAAAAAP//AQADAAcAAAD///7/AQADAAcAAAAAAP7/AQADAAcAAAD+//7/AQADAAcAAAABAP7/AQADAAcAAAABAP//AQADAAcAAAABAAAAAQADAAcAAAABAAEAAQADAAcAAAABAAIAAQADAAcAAAAAAAIAAQADAAcAAAD//wIAAQADAAcAAAD+/wIAAQADAAcAAAD+/wEAAQADAAcAAAD//wEAAQADAAcAAAAAAAEAAQADAAcAAAD9//7/AQADAAcAAAD9////AQADAAcAAAD9/wAAAQADAAcAAAD9/wEAAQADAAcAAAD9/wIAAQADAAcAAAACAAIAAQADAAcAAAACAAEAAQADAAcAAAACAAAAAQADAAcAAAACAP//AQADAAcAAAACAP7/AQADAAcAAAABAP3/AQADAAcAAAACAP3/AQADAAcAAAAAAP3/AQADAAcAAAD///3/AQADAAcAAAD+//3/AQADAAcAAAD9//3/AQADAAcAAAD8//3/AQADAAcAAAD8//7/AQADAAcAAAD8////AQADAAcAAAD8/wAAAQADAAcAAAD8/wEAAQADAAcAAAD8/wIAAQADAAcAAAD8/wMAAQADAAcAAAD9/wMAAQADAAcAAAD+/wMAAQADAAcAAAD//wMAAQADAAcAAAACAAMAAQADAAcAAAABAAMAAQADAAcAAAAAAAMAAQADAAcAAAADAAIAAQADAAcAAAADAAMAAQADAAcAAAADAAEAAQADAAcAAAADAAAAAQADAAcAAAADAP//AQADAAcAAAADAP7/AQADAAcAAAADAP3/AQADAAcAAAD7//3/AQADAAcAAAD7//7/AQADAAcAAAD7////AQADAAcAAAD7/wAAAQADAAcAAAD7/wEAAQADAAcAAAD7/wIAAQADAAcAAAD7/wMAAQADAAcAAAD7/wQAAQADAAcAAAD8/wQAAQADAAcAAAD9/wQAAQADAAcAAAD+/wQAAQADAAcAAAD//wQAAQADAAcAAAAAAAQAAQADAAcAAAABAAQAAQADAAcAAAACAAQAAQADAAcAAAADAAQAAQADAAcAAAAEAAQAAQADAAcAAAAEAAMAAQADAAcAAAAEAAIAAQADAAcAAAAEAAEAAQADAAcAAAAEAAAAAQADAAcAAAAEAP//AQADAAcAAAAEAP7/AQADAAcAAAAEAP3/AQADAAcAAAA=")
+tile_set = ExtResource("2_drt41")
+
+[node name="GreenTree" parent="NavigationRegion2D" unique_id=1258232178 instance=ExtResource("4_tgqgu")]
+position = Vector2(-200, 0)
+
+[node name="GreenTree2" parent="NavigationRegion2D" unique_id=1282393797 instance=ExtResource("4_tgqgu")]
+position = Vector2(-59, 234)
+
+[node name="GreenTree3" parent="NavigationRegion2D" unique_id=2121287672 instance=ExtResource("4_tgqgu")]
+position = Vector2(397, 234)
+
+[node name="BrownTree" parent="NavigationRegion2D" unique_id=1399161434 instance=ExtResource("5_x7wyi")]
+position = Vector2(439, -126)
+
+[node name="BrownTree2" parent="NavigationRegion2D" unique_id=1067269198 instance=ExtResource("5_x7wyi")]
+position = Vector2(87, -204)
+
+[node name="BrownTree3" parent="NavigationRegion2D" unique_id=1578984416 instance=ExtResource("5_x7wyi")]
+position = Vector2(-480, -204)
+
+[node name="BrownTree4" parent="NavigationRegion2D" unique_id=1157592478 instance=ExtResource("5_x7wyi")]
+position = Vector2(-480, 338)
+
+[node name="BrownTree5" parent="NavigationRegion2D" unique_id=1175433684 instance=ExtResource("5_x7wyi")]
+position = Vector2(-223, 498)
+
+[node name="BrownTree6" parent="NavigationRegion2D" unique_id=771953705 instance=ExtResource("5_x7wyi")]
+position = Vector2(230, 498)
+
+[node name="Player" parent="." unique_id=179642065 instance=ExtResource("1_a2xlj")]
+z_index = 1
+
+[node name="RedEnemyTank" parent="." unique_id=1509551570 instance=ExtResource("3_fq6rw")]
+position = Vector2(185, 0)

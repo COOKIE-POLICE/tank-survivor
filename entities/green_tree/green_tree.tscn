@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dc3qcvd0nf57l"]
+
+[ext_resource type="Texture2D" uid="uid://dy8uvagmoiky0" path="res://assets/kenney_top_down_tanks_redux/PNG/Retina/treeGreen_large.png" id="1_2v5ao"]
+[ext_resource type="Script" uid="uid://dtfoilkdcfvgv" path="res://addons/health_hitbox_hurtbox/2d/hurt_box_2d/basic_hurt_box_2d.gd" id="2_a4ya2"]
+[ext_resource type="Script" uid="uid://cobp4qehnuq77" path="res://addons/health_hitbox_hurtbox/resources/health_modifier.gd" id="3_40om4"]
+[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="4_qv6j7"]
+[ext_resource type="Script" uid="uid://bnvkqjwuo5tpk" path="res://components/death_component.gd" id="5_40om4"]
+[ext_resource type="Script" uid="uid://darbvhaxq8lur" path="res://components/hit_flash_component_2d.gd" id="7_64m1c"]
+[ext_resource type="Script" uid="uid://f4ycpcoqqlam" path="res://components/damage_number_component_2d.gd" id="8_64m1c"]
+
+[sub_resource type="Resource" id="Resource_64m1c"]
+script = ExtResource("3_40om4")
+
+[sub_resource type="Resource" id="Resource_sfbnd"]
+script = ExtResource("3_40om4")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a4ya2"]
+radius = 70.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_40om4"]
+radius = 70.0
+
+[node name="GreenTree" type="StaticBody2D" unique_id=1399161434]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1093709103]
+texture = ExtResource("1_2v5ao")
+
+[node name="BasicHurtBox2D" type="Area2D" parent="." unique_id=680901616 node_paths=PackedStringArray("health")]
+script = ExtResource("2_a4ya2")
+health = NodePath("../Health")
+modifiers = Dictionary[int, ExtResource("3_40om4")]({
+1: SubResource("Resource_64m1c"),
+2: SubResource("Resource_sfbnd")
+})
+metadata/_custom_type_script = "uid://dtfoilkdcfvgv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasicHurtBox2D" unique_id=1729431099]
+shape = SubResource("CircleShape2D_a4ya2")
+
+[node name="Health" type="Node" parent="." unique_id=1388651424]
+script = ExtResource("4_qv6j7")
+metadata/_custom_type_script = "uid://dr8bvnfebp76"
+
+[node name="DeathComponent" type="Node" parent="." unique_id=1775021206 node_paths=PackedStringArray("health")]
+script = ExtResource("5_40om4")
+health = NodePath("../Health")
+metadata/_custom_type_script = "uid://bnvkqjwuo5tpk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1662420544]
+shape = SubResource("CircleShape2D_40om4")
+
+[node name="HitFlashComponent2D" type="Node" parent="." unique_id=2086206900 node_paths=PackedStringArray("health", "sprites")]
+unique_name_in_owner = true
+script = ExtResource("7_64m1c")
+health = NodePath("../Health")
+flash_color = Color(1, 0, 0, 1)
+sprites = [NodePath("../Sprite2D")]
+metadata/_custom_type_script = "uid://darbvhaxq8lur"
+
+[node name="DamageNumberComponent2D" type="Node2D" parent="." unique_id=612529059 node_paths=PackedStringArray("health")]
+unique_name_in_owner = true
+script = ExtResource("8_64m1c")
+health = NodePath("../Health")
+font_size = 32
+metadata/_custom_type_script = "uid://f4ycpcoqqlam"
