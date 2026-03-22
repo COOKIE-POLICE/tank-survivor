@@ -24,10 +24,10 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_fgspw"]
 radius = 400.0
 
-[sub_resource type="Resource" id="Resource_mt1fm"]
+[sub_resource type="Resource" id="Resource_7e1vq"]
 script = ExtResource("2_fgspw")
 
-[sub_resource type="Resource" id="Resource_5fbfw"]
+[sub_resource type="Resource" id="Resource_mt1fm"]
 script = ExtResource("2_fgspw")
 
 [sub_resource type="Animation" id="Animation_26q78"]
@@ -106,8 +106,8 @@ shape = SubResource("CircleShape2D_fgspw")
 script = ExtResource("1_cj8jy")
 health = NodePath("../Health")
 modifiers = Dictionary[int, ExtResource("2_fgspw")]({
-1: SubResource("Resource_mt1fm"),
-2: SubResource("Resource_5fbfw")
+1: SubResource("Resource_7e1vq"),
+2: SubResource("Resource_mt1fm")
 })
 metadata/_custom_type_script = "uid://dtfoilkdcfvgv"
 

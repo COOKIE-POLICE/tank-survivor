@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var shoot_cooldown = Cooldown.new(1.0)
 var switch_patrol_point_cooldown = Cooldown.new(5.0)
+@export var experience_reward: int = 10
 
 
 func _on_attack_state_state_physics_processing(delta: float) -> void:

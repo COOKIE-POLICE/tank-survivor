@@ -98,6 +98,8 @@ polygon = PackedVector2Array(28.300003, -36, -28.4, -36, -38, -33.1, -38, 33.4, 
 
 [node name="Health" type="Node" parent="." unique_id=591633783]
 script = ExtResource("5_qiwj3")
+max = 500
+current = 500
 metadata/_custom_type_script = "uid://dr8bvnfebp76"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=96512573]
